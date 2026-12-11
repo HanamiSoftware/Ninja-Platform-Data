@@ -1,9 +1,9 @@
 # Ninja Platform Data — Project Status
 
-**Reviewed:** 12 November 2026  
+**Reviewed:** 4 December 2026  
 **Repository:** `HanamiSoftware/Ninja-Platform-Data`  
-**Branch:** `docs/alignment-2026-11-12` (created from `main`)  
-**Package version in package.json:** `0.1.7`
+**Branch:** `docs/doc-align-2026-12-04` (created from `main`; source baseline `4446bd71e027094286e94b15a6f54bf0d8c40ca1`)  
+**Package version in package.json:** `0.1.9`
 
 ## 1. Repository responsibility
 
@@ -16,7 +16,7 @@ It does not own application API behavior, browser UI, authentication SDK behavio
 | Item                          | Observed state                                                         |
 | ----------------------------- | ---------------------------------------------------------------------- |
 | Package                       | `@hanami-software/platform-data` (`private: true` in package metadata) |
-| Version                       | `0.1.7`                                                                |
+| Version                       | `0.1.9`                                                                |
 | Module format                 | ESM                                                                    |
 | Build output                  | `dist/index.js`, declarations in `dist/index.d.ts`                     |
 | Package file allowlist        | `dist`, `migrations`, `README.md`                                      |
@@ -28,6 +28,8 @@ It does not own application API behavior, browser UI, authentication SDK behavio
 The package metadata includes `README.md` in its file allowlist. This branch adds the missing root README so the package metadata and repository contents agree.
 
 ## 3. Migration and test-fixture boundaries
+
+The current normal migration journal contains 13 ordered entries, from `0000_bored_goblin_queen` through `0012_anonymous_links_and_event_outbox`. This is repository state only; it does not prove that any target database has applied migration `0012`.
 
 - `drizzle.config.ts` generates the normal migration sequence in `migrations/`.
 - `drizzle.test.config.ts` uses a separate output directory and migration table for test fixtures.
@@ -55,9 +57,7 @@ No credential value is reproduced here.
 
 ### .gitignore finding
 
-The current `.gitignore` ignores `.env`, but does not contain a rule for the specific local file name `staging database.txt`. This is a preventive configuration gap.
-
-**Pending decision:** add a narrowly scoped ignore rule for that exact local filename and verify it with `git check-ignore`. This documentation branch does not modify `.gitignore`.
+The inspected `.gitignore` on `main` contains the explicit rule `/staging database.txt` in addition to `.env`. The previous finding that the rule was absent is superseded. A local `git check-ignore` execution was not part of this remote source inspection.
 
 ## 5. Dependency and release discipline
 
@@ -75,3 +75,12 @@ This branch adds:
 - this status document recording the package snapshot and outstanding credential hygiene.
 
 No schema, migration, runtime source or database was changed.
+
+
+## 7. Branch and cross-repository alignment — 4 December 2026
+
+The repository has no `dev` branch at the time of review; `main` is the default and inspected branch (`4446bd71e027094286e94b15a6f54bf0d8c40ca1`). The package version is `0.1.9`, and the normal migration journal ends at `0012_anonymous_links_and_event_outbox`. The package metadata is `private: true`.
+
+The `.gitignore` rule `/staging database.txt` is present. This closes the earlier documentation finding about the missing rule, but does not establish that a local working copy or every credential-bearing file is ignored.
+
+No migration was applied, no database was queried, and no package was published as part of this documentation alignment.
