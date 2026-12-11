@@ -57,3 +57,35 @@ Prima di qualsiasi applicazione:
 4. Per il login OAuth end-to-end, associare manualmente identità AuthGear di test ai record fixture soltanto dopo aver verificato formato di `auth_provider` e `auth_subject` e le collisioni. Non inserire subject reali in repository o documenti versionati.
 
 La migrazione non crea credenziali né sessioni e non rende gli account sintetici autenticabili. Non puntare mai la fixture migration a database condivisi o di produzione. Nessuna migrazione è stata eseguita come parte della preparazione del piano demo.
+
+## Apply the demo link entitlement matrix
+
+The manual **Platform Data CI** workflow can optionally grant short-lived test entitlements
+to the 28 existing `demo-ninjaurl-proplus-01` through `demo-ninjaurl-proplus-28` link IDs.
+This is separate from the account-plan assignment and is disabled by default.
+
+The matrix is:
+
+| Link IDs | Entitlements |
+| --- | --- |
+| `demo-ninjaurl-proplus-01` – `-07` | `link.qr.customize` |
+| `demo-ninjaurl-proplus-08` – `-14` | `link.deeplink` |
+| `demo-ninjaurl-proplus-15` – `-21` | Both capabilities |
+| `demo-ninjaurl-proplus-22` – `-28` | Neither (negative controls) |
+
+The two separately supplied UUID link IDs are deliberately excluded. The script verifies
+that the supplied owner ID belongs to `francescobiagini@hotmail.it`, all 28 links exist
+and belong to that owner, and both capabilities are released NinjaURL
+`link_entitlement` capabilities. It refuses conflicting existing grants and never
+revokes or overwrites entitlements. Re-running is safe when the same grants are still
+active and carry the script's stable source reference.
+
+New grants use `source_type = 'admin_grant'` and expire after the configured number
+of days (default 7, maximum 30). The operation is transactional and requires the
+manual workflow confirmation `YES_I_CONFIRM_TEST_DATABASE`. It does not run unless
+`apply_link_entitlements` is explicitly enabled.
+
+To run it, open **Actions → Platform Data CI → Run workflow**, select the intended
+branch, set **Apply link entitlements** to true, enter the owning `users.id`, keep
+the expiry at the desired value, and explicitly confirm that the configured Hyperdrive
+secret points to the disposable/test database. Do not run this against production.
