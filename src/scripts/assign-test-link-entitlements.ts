@@ -1,7 +1,7 @@
 import "dotenv/config";
 import postgres from "postgres";
 
-const EXPECTED_OWNER_EMAIL = "francescobiagini@hotmail.it";
+const EXPECTED_OWNER_EMAIL = "francesco_biagini@hotmail.it";
 const SOURCE_REF = "ninjaurl-link-entitlement-matrix-v1";
 const LINK_IDS = Array.from(
     { length: 28 },
