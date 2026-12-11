@@ -24,13 +24,14 @@
     <PackageJsonScriptsAssignTestAccountPlans Condition="$(PackageJsonScriptsAssignTestAccountPlans) == ''">tsx src/scripts/assign-test-account-plans.ts</PackageJsonScriptsAssignTestAccountPlans>
     <PackageJsonScriptsLint Condition="$(PackageJsonScriptsLint) == ''">eslint .</PackageJsonScriptsLint>
     <PackageJsonScriptsFormat Condition="$(PackageJsonScriptsFormat) == ''">prettier --write .</PackageJsonScriptsFormat>
+    <PackageJsonScriptsAssignTestLinkEntitlements Condition="$(PackageJsonScriptsAssignTestLinkEntitlements) == ''">tsx src/scripts/assign-test-link-entitlements.ts</PackageJsonScriptsAssignTestLinkEntitlements>
     <PackageJsonDependenciesDotenv Condition="$(PackageJsonDependenciesDotenv) == ''">^17.4.2</PackageJsonDependenciesDotenv>
     <PackageJsonDependenciesDrizzleOrm Condition="$(PackageJsonDependenciesDrizzleOrm) == ''">^0.45.4</PackageJsonDependenciesDrizzleOrm>
     <PackageJsonDependenciesPostgres Condition="$(PackageJsonDependenciesPostgres) == ''">^3.4.9</PackageJsonDependenciesPostgres>
     <PackageJsonDependenciesPostgresql Condition="$(PackageJsonDependenciesPostgresql) == ''">^0.0.1</PackageJsonDependenciesPostgresql>
     <PackageJsonDevdependenciesEslintJs Condition="$(PackageJsonDevdependenciesEslintJs) == ''">^9.39.5</PackageJsonDevdependenciesEslintJs>
     <PackageJsonDevdependenciesTypesNode Condition="$(PackageJsonDevdependenciesTypesNode) == ''">^26.1.2</PackageJsonDevdependenciesTypesNode>
-    <PackageJsonDevdependenciesDrizzleKit Condition="$(PackageJsonDevdependenciesDrizzleKit) == ''">^0.18.1</PackageJsonDevdependenciesDrizzleKit>
+    <PackageJsonDevdependenciesDrizzleKit Condition="$(PackageJsonDevdependenciesDrizzleKit) == ''">^0.31.11</PackageJsonDevdependenciesDrizzleKit>
     <PackageJsonDevdependenciesEslint Condition="$(PackageJsonDevdependenciesEslint) == ''">^9.39.5</PackageJsonDevdependenciesEslint>
     <PackageJsonDevdependenciesPrettier Condition="$(PackageJsonDevdependenciesPrettier) == ''">^3.9.6</PackageJsonDevdependenciesPrettier>
     <PackageJsonDevdependenciesTsx Condition="$(PackageJsonDevdependenciesTsx) == ''">^4.23.9</PackageJsonDevdependenciesTsx>
