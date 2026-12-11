@@ -206,6 +206,13 @@ async function main(): Promise<void> {
             }
 
             for (const grant of grants) {
+                const capabilityId = capabilityIds.get(grant.code);
+                if (!capabilityId) {
+                    throw new Error(
+                        `Capability '${grant.code}' disappeared before insert; no changes were committed.`,
+                    );
+                }
+
                 await tx`
                     INSERT INTO link_entitlements (
                         link_id,
@@ -217,7 +224,7 @@ async function main(): Promise<void> {
                     )
                     VALUES (
                         ${grant.linkId},
-                        ${capabilityIds.get(grant.code)}::uuid,
+                        ${capabilityId}::uuid,
                         'admin_grant',
                         ${SOURCE_REF},
                         now(),
