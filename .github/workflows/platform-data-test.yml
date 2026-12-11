@@ -159,6 +159,6 @@ jobs:
                   DATABASE_URL: ${{ secrets.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE }}
                   CONFIRM_TEST_DATABASE: ${{ inputs.confirm_test_database }}
                   LINK_OWNER_USER_ID: ${{ inputs.link_owner_user_id }}
-                  LINK_OWNER_EMAIL: francescobiagini@hotmail.it
+                  LINK_OWNER_EMAIL: francesco_biagini@hotmail.it
                   TEST_ENTITLEMENT_EXPIRES_IN_DAYS: ${{ inputs.entitlement_expiry_days }}
               run: npm run assign:test-link-entitlements
