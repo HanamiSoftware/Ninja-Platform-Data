@@ -97,7 +97,7 @@ async function main(): Promise<void> {
             const links = await tx`
                 SELECT id, user_id
                 FROM links
-                WHERE id = ANY(${sql.array(LINK_IDS, "varchar")})
+                WHERE id = ANY(${sql.array(LINK_IDS)}::varchar[])
                 FOR UPDATE
             `;
             if (links.length !== LINK_IDS.length) {
@@ -124,7 +124,7 @@ async function main(): Promise<void> {
                 WHERE product.code = 'ninjaurl'
                   AND capability.scope = 'link_entitlement'
                   AND capability.released = true
-                  AND capability.code = ANY(${sql.array([...CAPABILITY_CODES], "varchar")})
+                  AND capability.code = ANY(${sql.array([...CAPABILITY_CODES])}::varchar[])
                 FOR SHARE OF capability
             `;
             const capabilityIds = new Map<string, string>(
@@ -151,8 +151,8 @@ async function main(): Promise<void> {
                     revoked_at,
                     (expires_at IS NULL OR expires_at > now()) AS unexpired
                 FROM link_entitlements
-                WHERE link_id = ANY(${sql.array(LINK_IDS, "varchar")})
-                  AND capability_id = ANY(${sql.array([...capabilityIds.values()], "uuid")})
+                WHERE link_id = ANY(${sql.array(LINK_IDS)}::varchar[])
+                  AND capability_id = ANY(${sql.array([...capabilityIds.values()])}::uuid[])
                 FOR UPDATE
             `) as ExistingEntitlement[];
 
