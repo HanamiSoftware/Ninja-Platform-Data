@@ -26,7 +26,8 @@
         "migrate:test-fixtures": "drizzle-kit migrate --config=drizzle.test.config.ts",
         "assign:test-account-plans": "tsx src/scripts/assign-test-account-plans.ts",
         "lint": "eslint .",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "assign:test-link-entitlements": "tsx src/scripts/assign-test-link-entitlements.ts"
     },
     "dependencies": {
         "dotenv": "^17.4.2",
